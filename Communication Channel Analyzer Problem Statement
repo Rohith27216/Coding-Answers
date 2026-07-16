@@ -1,0 +1,16 @@
+s = input().strip()
+last_position = {}
+left = 0
+maximum = 0
+for right in range(len(s)):
+    char = s[right]
+
+    if char in last_position and last_position[char] >= left:
+        left = last_position[char] + 1
+
+    last_position[char] = right
+
+    length = right - left + 1
+    maximum = max(maximum, length)
+
+print(maximum)
